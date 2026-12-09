@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NIFTY Trader Cockpit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+font-family:Arial;
+padding:20px;
+background:#0f172a;
+color:white;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+padding:8px;
+border:1px solid #334155;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>NIFTY Trader Cockpit</h1>
+
+<div class="card">
+
+<h2>Dashboard</h2>
+
+<label>PCR</label>
+<input id="pcr" value="1.12">
+
+<label>Long Build Up</label>
+<input id="longs" value="48">
+
+<label>Short Build Up</label>
+<input id="shorts" value="21">
+
+<button onclick="generate()">
+Generate Trade Plan
+</button>
+
+<p id="result"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Trade Journal</h2>
+
+<label>Trade Type</label>
+<input id="tradeType">
+
+<label>P&L</label>
+<input id="pnl">
+
+<button onclick="saveTrade()">
+Save Trade
+</button>
+
+<table>
+
+<tr>
+<th>Trade</th>
+<th>P&L</th>
+</tr>
+
+<tbody id="journal">
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let trades=[];
+
+function generate(){
+
+let pcr =
+parseFloat(
+document.getElementById("pcr").value
+);
+
+let longs =
+parseInt(
+document.getElementById("longs").value
+);
+
+let shorts =
+parseInt(
+document.getElementById("shorts").value
+);
+
+let score = 0;
+
+if(pcr>1)
+score+=2;
+
+if(longs>shorts)
+score+=2;
+
+let trade =
+score>=4
+?
+"BULL CALL SPREAD"
+:
+"NO TRADE";
+
+document
+.getElementById("result")
+.innerHTML=
+
+"Score: "
++score+
+"<br>Suggested Trade: "
++trade;
+
+}
+
+function saveTrade(){
+
+let trade=
+document.getElementById(
+"tradeType"
+).value;
+
+let pnl=
+document.getElementById(
+"pnl"
+).value;
+
+trades.push({
+trade:trade,
+pnl:pnl
+});
+
+render();
+
+}
+
+function render(){
+
+let html="";
+
+trades.forEach(t=>{
+
+html+=`
+<tr>
+<td>${t.trade}</td>
+<td>${t.pnl}</td>
+</tr>
+`;
+
+});
+
+document
+.getElementById("journal")
+.innerHTML=
+html;
+
+}
+
+</script>
+
+</body>
+</html>
