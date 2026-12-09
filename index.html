@@ -494,7 +494,104 @@ Waiting...
 
 <script>
 
-// Part 2 goes here
+const uploads = [
+
+'optionChain',
+'pcrScreen',
+'oiScreen',
+'straddleScreen',
+'buildupScreen'
+
+];
+
+uploads.forEach(id=>{
+
+document
+.getElementById(id)
+.addEventListener(
+'change',
+updateEvidenceScore
+);
+
+});
+
+function updateEvidenceScore(){
+
+let count = 0;
+
+uploads.forEach(id=>{
+
+const fileCount =
+
+document
+.getElementById(id)
+.files.length;
+
+if(fileCount > 0){
+
+count++;
+
+}
+
+});
+
+document
+.getElementById(
+'evidenceStatus'
+).innerHTML =
+
+count +
+' / 5 Screenshots Uploaded';
+
+const percent =
+
+(count / 5) * 100;
+
+document
+.getElementById(
+'evidenceBar'
+).style.width =
+
+percent + '%';
+
+if(count === 5){
+
+document
+.getElementById(
+'analysisStatus'
+).innerHTML =
+
+'✅ Analysis Enabled';
+
+document
+.getElementById(
+'signalLight'
+).innerHTML =
+
+'READY';
+
+}
+else{
+
+document
+.getElementById(
+'analysisStatus'
+).innerHTML =
+
+'❌ Analysis Locked';
+
+document
+.getElementById(
+'signalLight'
+).innerHTML =
+
+'WAITING';
+
+}
+
+}
+
+
 
 </script>
 
