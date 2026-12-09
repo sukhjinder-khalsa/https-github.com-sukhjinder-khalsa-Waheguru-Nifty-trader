@@ -1,196 +1,458 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>NIFTY Trader Cockpit</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+NIFTY Trader Cockpit v5
+</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial;
-padding:20px;
-background:#0f172a;
+
+font-family:
+Segoe UI,
+sans-serif;
+
+background:#0b1120;
+
 color:white;
+
+padding:20px;
+
+}
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+.signal{
+
+padding:12px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+}
+
+.bull{
+background:#14532d;
+}
+
+.bear{
+background:#7f1d1d;
+}
+
+.neutral{
+background:#78350f;
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:15px;
+
 }
 
 .card{
-background:#1e293b;
+
+background:#172033;
+
 padding:15px;
-margin-bottom:15px;
-border-radius:10px;
+
+border-radius:15px;
+
+box-shadow:
+0 4px 15px rgba(0,0,0,.2);
+
 }
 
-input{
+.card h3{
+
+margin-bottom:15px;
+
+}
+
+input,
+select{
+
 width:100%;
+
 padding:10px;
+
 margin-top:5px;
+
 margin-bottom:10px;
+
+border:none;
+
+border-radius:8px;
+
+background:#273449;
+
+color:white;
+
 }
 
 button{
-padding:10px;
+
 background:#2563eb;
+
 color:white;
+
 border:none;
-border-radius:5px;
+
+padding:10px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+width:100%;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+.preview{
+
+border:1px dashed #475569;
+
+border-radius:10px;
+
+padding:10px;
+
+min-height:80px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:12px;
+
+opacity:.8;
+
+}
+
+.metric{
+
+text-align:center;
+
+padding:20px;
+
+border-radius:12px;
+
+background:#0f172a;
+
+}
+
+.metric h2{
+
+font-size:28px;
+
+margin-bottom:8px;
+
 }
 
 table{
+
 width:100%;
+
 border-collapse:collapse;
+
 }
 
-td,th{
-padding:8px;
-border:1px solid #334155;
+table th{
+
+background:#273449;
+
+padding:10px;
+
 }
+
+table td{
+
+padding:10px;
+
+border-bottom:
+1px solid #334155;
+
+}
+
 </style>
 
 </head>
 
 <body>
 
-<h1>NIFTY Trader Cockpit</h1>
+<div class="header">
+
+<div class="logo">
+
+📊 NIFTY Trader Cockpit v5
+
+</div>
+
+<div
+id="signalLight"
+class="signal neutral">
+
+WAITING
+
+</div>
+
+</div>
+
+
+<!-- SCREENSHOT CENTER -->
 
 <div class="card">
 
-<h2>Dashboard</h2>
+<h3>
+📷 Market Evidence Center
+</h3>
 
-<label>PCR</label>
-<input id="pcr" value="1.12">
+<div class="grid">
 
-<label>Long Build Up</label>
-<input id="longs" value="48">
+<div>
 
-<label>Short Build Up</label>
-<input id="shorts" value="21">
+<label>
+Option Chain
+</label>
 
-<button onclick="generate()">
-Generate Trade Plan
-</button>
+<input
+type="file"
+id="optionChain">
 
-<p id="result"></p>
+<div
+id="optionPreview"
+class="preview">
+
+Not Uploaded
+
+</div>
+
+</div>
+
+<div>
+
+<label>
+PCR Dashboard
+</label>
+
+<input
+type="file"
+id="pcrScreen">
+
+<div
+id="pcrPreview"
+class="preview">
+
+Not Uploaded
+
+</div>
+
+</div>
+
+<div>
+
+<label>
+Futures vs OI
+</label>
+
+<input
+type="file"
+id="oiScreen">
+
+<div
+id="oiPreview"
+class="preview">
+
+Not Uploaded
+
+</div>
+
+</div>
+
+<div>
+
+<label>
+ATM Straddle
+</label>
+
+<input
+type="file"
+id="straddleScreen">
+
+<div
+id="straddlePreview"
+class="preview">
+
+Not Uploaded
+
+</div>
+
+</div>
+
+<div>
+
+<label>
+Build-up Screen
+</label>
+
+<input
+type="file"
+id="buildupScreen">
+
+<div
+id="buildupPreview"
+class="preview">
+
+Not Uploaded
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MARKET INPUT SECTION -->
+
+<div class="card">
+
+<h3>
+📈 Market Inputs
+</h3>
+
+<div class="grid">
+
+<div>
+
+<label>
+PCR
+</label>
+
+<input id="pcr">
+
+</div>
+
+<div>
+
+<label>
+Spot Price
+</label>
+
+<input id="spot">
+
+</div>
+
+<div>
+
+<label>
+Support
+</label>
+
+<input id="support">
+
+</div>
+
+<div>
+
+<label>
+Resistance
+</label>
+
+<input id="resistance">
+
+</div>
+
+<div>
+
+<label>
+Long Build-up
+</label>
+
+<input id="longs">
+
+</div>
+
+<div>
+
+<label>
+Short Build-up
+</label>
+
+<input id="shorts">
+
+</div>
+
+</div>
 
 </div>
 
 <div class="card">
 
-<h2>Trade Journal</h2>
+<h3>
+🎯 Trade Recommendation
+</h3>
 
-<label>Trade Type</label>
-<input id="tradeType">
+<div id="tradeOutput">
 
-<label>P&L</label>
-<input id="pnl">
+Waiting...
 
-<button onclick="saveTrade()">
-Save Trade
-</button>
-
-<table>
-
-<tr>
-<th>Trade</th>
-<th>P&L</th>
-</tr>
-
-<tbody id="journal">
-</tbody>
-
-</table>
+</div>
 
 </div>
 
 <script>
 
-let trades=[];
-
-function generate(){
-
-let pcr =
-parseFloat(
-document.getElementById("pcr").value
-);
-
-let longs =
-parseInt(
-document.getElementById("longs").value
-);
-
-let shorts =
-parseInt(
-document.getElementById("shorts").value
-);
-
-let score = 0;
-
-if(pcr>1)
-score+=2;
-
-if(longs>shorts)
-score+=2;
-
-let trade =
-score>=4
-?
-"BULL CALL SPREAD"
-:
-"NO TRADE";
-
-document
-.getElementById("result")
-.innerHTML=
-
-"Score: "
-+score+
-"<br>Suggested Trade: "
-+trade;
-
-}
-
-function saveTrade(){
-
-let trade=
-document.getElementById(
-"tradeType"
-).value;
-
-let pnl=
-document.getElementById(
-"pnl"
-).value;
-
-trades.push({
-trade:trade,
-pnl:pnl
-});
-
-render();
-
-}
-
-function render(){
-
-let html="";
-
-trades.forEach(t=>{
-
-html+=`
-<tr>
-<td>${t.trade}</td>
-<td>${t.pnl}</td>
-</tr>
-`;
-
-});
-
-document
-.getElementById("journal")
-.innerHTML=
-html;
-
-}
+// Part 2 goes here
 
 </script>
 
 </body>
+
 </html>
